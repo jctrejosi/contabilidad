@@ -449,9 +449,8 @@ export default function CapturaDirecta({ cia, onCrearLote }: { cia: string; onCr
 
   return (
     <div ref={capturaRef} onKeyDown={navegarFormulario} className="flex flex-col h-full">
-      {/* Breadcrumb */}
+      {/* Barra de acciones */}
       <div className="shrink-0 flex items-center gap-2 px-4 py-3 bg-white border-b border-gray-200">
-        <span className="text-xs font-semibold text-gray-800">Captura directa</span>
         <div className="flex-1" />
         <div className="flex items-center gap-2">
           <button disabled={posted || contabilizando || maestrosCargando || !!maestrosError} onClick={() => setShowCargarDoc(true)} className="text-xs px-2.5 py-1.5 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">Cargar documento existente</button>

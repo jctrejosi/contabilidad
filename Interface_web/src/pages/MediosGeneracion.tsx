@@ -5,6 +5,7 @@ import {
   type EstadoMedios,
   type ResultadoMedios,
 } from "../api/mediosGeneracion"
+import TituloPantalla from '../components/TituloPantalla';
 
 /** MEDMAG04: el año se obtiene del ejercicio activo y la salida reemplaza la anterior de esta compañía. */
 export default function MediosGeneracion({ cia }: { cia: string }) {
@@ -102,8 +103,7 @@ export default function MediosGeneracion({ cia }: { cia: string }) {
   return (
     <div className="max-w-4xl space-y-5 p-4">
       <header>
-        <p className="text-xs text-gray-500">Medios magnéticos / Generación</p>
-        <h1 className="text-2xl font-semibold text-[#002D49]">Generar medios</h1>
+        <TituloPantalla ruta={<>Medios magnéticos / Generación</>}>Generar medios</TituloPantalla>
         <p className="mt-1 text-sm text-slate-600">
           Medios anuales de la compañía seleccionada.
         </p>

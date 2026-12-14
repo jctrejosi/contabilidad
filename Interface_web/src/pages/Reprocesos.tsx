@@ -10,6 +10,7 @@ import {
 } from "../api/reprocesoMensual";
 import type { CompaniaSesion } from "../types";
 import AuditoriaDocumentosMovimiento from "./AuditoriaDocumentosMovimiento";
+import TituloPantalla from '../components/TituloPantalla';
 
 type ProcessCard = {
   id: string;
@@ -209,7 +210,7 @@ export default function Reprocesos({ compania }: ReprocesosProps) {
   return (
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div>
-        <h1 className="text-2xl font-semibold text-[#002D49]">Reprocesos y auditoría</h1>
+        <TituloPantalla>Reprocesos y auditoría</TituloPantalla>
         <p className="text-xs text-gray-500">Verificaciones, correcciones y recálculos del libro contable</p>
       </div>
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { listarCompanias } from '../api/companias';
 import { copiarDefinicionesCompania, previsualizarCopiaCompania, type VistaCopia } from '../api/mediosCuentas';
 import type { CompaniaSesion } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 /** MEDMAG03T: traspasa seis definiciones de CONMAE, por código de cuenta y NITN. */
 export default function MediosCopiaCompania({ cia }: { cia: string }) {
@@ -31,7 +32,7 @@ export default function MediosCopiaCompania({ cia }: { cia: string }) {
   }
 
   return <div className="max-w-3xl space-y-4 p-4">
-    <div><p className="text-xs text-gray-500">Medios magnéticos / Asignación de cuentas</p><h1 className="text-2xl font-semibold text-[#002D49]">Traer definiciones de otra compañía</h1></div>
+    <div><TituloPantalla ruta={<>Medios magnéticos / Asignación de cuentas</>}>Traer definiciones de otra compañía</TituloPantalla></div>
     <div className="rounded border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Esta operación reemplaza en el plan de cuentas de la compañía actual las definiciones fiscales de las cuentas coincidentes. Revise la vista previa antes de confirmar.</div>
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
     {aviso && <div role="status" className="rounded border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">{aviso}</div>}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TituloPantalla from '../components/TituloPantalla';
 
 const STEPS = ['Compañías origen', 'Verificar compatibilidad', 'Simulación', 'Respaldo y confirmación', 'Ejecución', 'Revalorizar', 'Comparar totales'];
 
@@ -11,7 +12,7 @@ export default function Consolidacion() {
     <div className="p-4 space-y-4 max-w-screen-xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Consolidación</h1>
+          <TituloPantalla>Consolidación</TituloPantalla>
           <p className="text-xs text-gray-500">Consolida múltiples compañías en una compañía destino de solo consolidación</p>
         </div>
       </div>

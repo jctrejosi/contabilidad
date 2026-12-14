@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listarComprobantes, type ComprobanteReal } from '../api/comprobantes';
+import TituloPantalla from '../components/TituloPantalla';
 
 function exportarCSV(comprobantes: ComprobanteReal[], cia: string) {
   const filas = [
@@ -60,8 +61,7 @@ export default function Comprobantes({ cia }: ComprobantesProps) {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Comprobantes</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Comprobantes contables</h1>
+          <TituloPantalla ruta={<>Configuración / Comprobantes</>}>Comprobantes contables</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Catálogo CONTICOM exclusivo de la compañía {cia}, usado para clasificar los asientos contables.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Advantage · CIA {cia} · {comprobantes.length} comprobantes</span>

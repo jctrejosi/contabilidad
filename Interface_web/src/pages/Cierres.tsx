@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TituloPantalla from '../components/TituloPantalla';
 
 type CheckItem = {
   id: string;
@@ -35,7 +36,7 @@ export default function Cierres() {
     <div className="p-4 space-y-4 max-w-screen-xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Cierres contables</h1>
+          <TituloPantalla>Cierres contables</TituloPantalla>
           <p className="text-xs text-gray-500">Cierre mensual y anual del período contable — Febrero 2026</p>
         </div>
       </div>

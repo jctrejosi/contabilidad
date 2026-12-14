@@ -3,6 +3,7 @@ import { CENTROS, MOVIMIENTOS_FEB, TERCEROS, fmtCOP } from '../data/mock';
 import { crearLoteReclasificacion, cuentasAfectables, movimientosPorDocumento, totalesLineas, type ResultadoReclasificacion } from '../data/configReclasificaciones';
 import type { Lote, LoteLinea, MovimientoLinea } from '../types';
 import type { NavPage } from '../components/Shell';
+import TituloPantalla from '../components/TituloPantalla';
 
 interface Props {
   onNavigate: (p: NavPage) => void;
@@ -243,8 +244,7 @@ export default function Reclasificaciones({ onNavigate, onCrearLote }: Props) {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Reclasificaciones</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Reclasificaciones</h1>
+          <TituloPantalla ruta={<>Configuración / Reclasificaciones</>}>Reclasificaciones</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Reasignación de cuentas, centros y terceros con simulación y generación de lote borrador cuadrado.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

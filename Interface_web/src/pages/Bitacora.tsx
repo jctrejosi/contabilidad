@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TituloPantalla from '../components/TituloPantalla';
 
 interface EventoBitacora {
   id: string;
@@ -68,8 +69,7 @@ export default function Bitacora() {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Administración / Bitácora</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Bitácora de auditoría</h1>
+          <TituloPantalla ruta={<>Administración / Bitácora</>}>Bitácora de auditoría</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Registro inmutable de las acciones del sistema — usuario, módulo, detalle y resultado.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

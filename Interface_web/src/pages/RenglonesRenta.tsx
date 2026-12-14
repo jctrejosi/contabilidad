@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { CUENTAS, EMPRESA, fmtCOP } from '../data/mock';
 import { RENGLONES_RENTA_INICIALES, esRenglonesGuardados, totalCuentaRenta, validarRenglon, type ErroresRenglon, type RenglonRenta } from '../data/configRenglones';
+import TituloPantalla from '../components/TituloPantalla';
 
 const STORAGE_KEY = `contabdsi:renglones:v1:${EMPRESA.codigo}`;
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100 aria-[invalid=true]:border-red-400';
@@ -150,8 +151,7 @@ export default function RenglonesRenta() {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Renglones de renta</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Renglones de renta</h1>
+          <TituloPantalla ruta={<>Configuración / Renglones de renta</>}>Renglones de renta</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Catálogo de renglones para la declaración de renta y generador con totales por cuenta, orden y vista previa.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

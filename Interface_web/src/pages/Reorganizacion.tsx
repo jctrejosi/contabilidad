@@ -4,6 +4,7 @@ import {
   consultarPlanReorganizacion, crearIndice, iniciarReorganizacion,
   type CatalogoIndicesAds, type EstadoReorganizacion, type PlanCrearIndice, type PlanReorganizacion,
 } from '../api/reorganizacionAds';
+import TituloPantalla from '../components/TituloPantalla';
 
 const BOTON = 'rounded bg-petroleum-500 px-4 py-2 text-sm font-medium text-white hover:bg-petroleum-600 disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -119,8 +120,7 @@ export default function Reorganizacion() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 p-4">
       <div>
-        <div className="mb-1 text-xs text-gray-400">Administración / Reorganización de datos</div>
-        <h1 className="text-2xl font-semibold text-[#002D49]">Reorganización de índices</h1>
+        <TituloPantalla ruta={<>Administración / Reorganización de datos</>}>Reorganización de índices</TituloPantalla>
         <p className="mt-1 text-xs text-gray-500">
           Reconstruye los índices existentes de las tablas contables registradas en Advantage. No elimina registros ni cambia sus definiciones.
         </p>

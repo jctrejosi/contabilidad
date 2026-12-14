@@ -6,6 +6,7 @@ import { consultarRevision, detalleRevision, eliminarRevision, exportarRevision,
   type CambioIdentificacion, type DetalleMedio, type GuardarMedio, type RegistroMedio, type RevisionMedios } from '../api/mediosRevision';
 import CrearTerceroModal from '../components/CrearTerceroModal';
 import type { Tercero } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const BUTTON = 'rounded border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-700 hover:bg-petroleum-50 disabled:opacity-40';
@@ -120,7 +121,7 @@ export default function MediosRevision({ cia }: { cia: string }) {
     if (event.key === 'F5') setReport(true);
     if (event.key === 'F6') setDelivery(true);
   }}>
-    <header><p className="text-xs text-gray-500">Medios magnéticos</p><h1 className="text-2xl font-semibold text-[#002D49]">5. Revisión de medios</h1></header>
+    <header><TituloPantalla ruta={<>Medios magnéticos</>}>5. Revisión de medios</TituloPantalla></header>
     {!open && errorBox}
     {notice && <p role="status" className="rounded border border-sky-200 bg-sky-50 p-3 text-xs text-sky-800">{notice}</p>}
     <form onSubmit={e => { e.preventDefault(); void cargar(); }} onKeyDown={avanzar} className="flex flex-wrap items-end gap-3 rounded border bg-white p-4">

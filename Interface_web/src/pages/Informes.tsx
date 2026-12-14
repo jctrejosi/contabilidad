@@ -14,6 +14,7 @@ import { consultarInformeAdicional, consultarMovimientoAnualCentro, consultarMov
 import IvaAnalisis from './IvaAnalisis';
 import RetencionesAnalisis from './RetencionesAnalisis';
 import DefinicionesFlujo from './DefinicionesFlujo';
+import TituloPantalla from '../components/TituloPantalla';
 
 // El formato de moneda es de presentación: no depende de los datos de demostración.
 const fmtCOP = (n: number): string => `$ ${n.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
@@ -1087,8 +1088,7 @@ export default function Informes({ onNavigate, cia }: Props) {
     <div className="@container p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Informes / Centro de informes</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Centro de informes</h1>
+          <TituloPantalla ruta={<>Informes / Centro de informes</>}>Centro de informes</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Seleccione una etiqueta para abrir el informe o desplegar sus opciones.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Informes contables</span>

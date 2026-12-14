@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import TituloPantalla from '../components/TituloPantalla';
 
 type EstadoModulo = 'Conectado' | 'Desconectado' | 'Bloqueado';
 
@@ -130,8 +131,7 @@ export default function Integraciones() {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Administración / Integraciones</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Integraciones</h1>
+          <TituloPantalla ruta={<>Administración / Integraciones</>}>Integraciones</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Conexiones con módulos externos, estado de sincronización y funciones compartidas de referencia.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

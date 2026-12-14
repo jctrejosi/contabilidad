@@ -4,6 +4,7 @@ import { consultarDetalleAnualCuenta, consultarMovimientoAnualCuenta, type Detal
 import { consultarPeriodoOperacion } from '../api/periodoOperacion';
 import AnnualMovementChart from '../components/AnnualMovementChart';
 import type { Cuenta } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100 disabled:bg-gray-100 disabled:text-gray-400';
 const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -72,7 +73,7 @@ export default function AnualCuenta({ cia }: { cia: string }) {
   }
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div><div className="mb-1 text-xs text-gray-400">Consultas / Movimiento anual por cuenta</div><h1 className="text-2xl font-semibold text-[#002D49]">Movimiento anual por cuenta</h1><p className="mt-1 text-xs text-gray-500">Consulte el comportamiento de una cuenta durante el ejercicio y despliegue el detalle de cada mes.</p></div>
+    <div><TituloPantalla ruta={<>Consultas / Movimiento anual por cuenta</>}>Movimiento anual por cuenta</TituloPantalla><p className="mt-1 text-xs text-gray-500">Consulte el comportamiento de una cuenta durante el ejercicio y despliegue el detalle de cada mes.</p></div>
     <div className="rounded-[18px] border border-gray-200 bg-white p-4"><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(280px,1fr)_110px_170px_170px_auto]">
       <Field label="Cuenta"><input list="annual-account-list" value={account} maxLength={60} onChange={event => { setAccount(event.target.value); setNitFrom(''); setNitTo(''); setError(''); clearResult(); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); consult(); } }} placeholder="Código o nombre de la cuenta" className={INPUT} /><datalist id="annual-account-list">{accounts.map(item => <option key={item.codigo} value={item.codigo} label={item.nombre}>{item.nombre}</option>)}</datalist>{selectedAccount && <div className="mt-1 truncate text-xs text-gray-500" title={selectedAccount.nombre}><span className="font-mono">{selectedAccount.codigo}</span> · {selectedAccount.nombre}</div>}</Field>
       <Field label="Año"><input value={year} readOnly className={`${INPUT} bg-gray-50 font-mono`} /></Field>

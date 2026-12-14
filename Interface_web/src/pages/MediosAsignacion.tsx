@@ -6,6 +6,7 @@ import {
   listarAsignacionesMedios, listarCuentasMedios,
   type AsignacionMedios, type CuentaMedios,
 } from '../api/mediosCuentas';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-2 text-sm outline-none focus:border-sky-500';
 const NUEVA = (cuenta: string): AsignacionMedios => ({
@@ -94,7 +95,7 @@ export default function MediosAsignacion({ cia }: { cia: string }) {
   const numero = (label: string, key: keyof AsignacionMedios, step = '1') => <label className="text-xs text-gray-600">{label}<input className={INPUT} type="number" min="0" max="99" step={step} value={Number(form[key])} onChange={event => setForm({ ...form, [key]: Number(event.target.value) })} /></label>;
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div><p className="text-xs text-gray-500">Medios magnéticos / Asignación de cuentas</p><h1 className="text-2xl font-semibold text-[#002D49]">Manual por plan de cuentas</h1></div>
+    <div><TituloPantalla ruta={<>Medios magnéticos / Asignación de cuentas</>}>Manual por plan de cuentas</TituloPantalla></div>
     {aviso && <div role="status" className="rounded border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">{aviso}</div>}
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
     <div className="grid gap-4 lg:grid-cols-[minmax(260px,35%)_1fr]">

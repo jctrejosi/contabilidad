@@ -6,6 +6,7 @@ import {
   type FiltrosBalanceComprobacion,
 } from '../api/balanceComprobacion';
 import { consultarPeriodoOperacion } from '../api/periodoOperacion';
+import TituloPantalla from '../components/TituloPantalla';
 
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const PERIODOS = [...MESES, 'Mes 13', 'Mes 14', 'Mes 15', 'Mes 16', 'Mes 17', 'Mes 18'];
@@ -99,7 +100,7 @@ export default function BalanceComprobacion({ cia }: Props) {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Balance de comprobación</h1>
+          <TituloPantalla>Balance de comprobación</TituloPantalla>
           <p className="text-xs text-gray-500">Estado de resultados y balance acumulado por cuenta y rango de meses.</p>
         </div>
         <div className="flex items-center gap-2">

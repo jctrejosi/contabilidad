@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import type { CompaniaSesion } from '../types';
 import ExtraerMovimiento from './ExtraerMovimiento';
+import TituloPantalla from '../components/TituloPantalla';
 
 type OpcionEspecial = {
   numero: string;
@@ -61,8 +62,7 @@ export default function Especiales({ compania }: { compania: CompaniaSesion }) {
   return (
     <div className="max-w-screen-xl space-y-4 p-4">
       <div>
-        <p className="mb-1 text-xs text-gray-400">Definiciones / Especiales</p>
-        <h1 className="text-2xl font-semibold text-[#002D49]">Especiales</h1>
+        <TituloPantalla ruta={<>Definiciones / Especiales</>}>Especiales</TituloPantalla>
         <p className="mt-1 text-xs text-gray-500">Opciones del programa original. La extracción reúne comprobante, documentos y movimiento completo.</p>
       </div>
       <div className="overflow-hidden rounded-[18px] border border-gray-200 bg-white">

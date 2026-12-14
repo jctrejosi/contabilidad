@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listarTiposDocumento, type TipoDocumentoReal } from '../api/tiposDocumento';
+import TituloPantalla from '../components/TituloPantalla';
 
 function marca(value: boolean | null) {
   if (value === true) return <span className="font-semibold text-blue-600">✓</span>;
@@ -67,8 +68,7 @@ export default function TiposDocumento() {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Tipos de documento</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Tipos de documento</h1>
+          <TituloPantalla ruta={<>Configuración / Tipos de documento</>}>Tipos de documento</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Tipos de documento de todos los módulos disponibles para Contabilidad.</p>
         </div>
         <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">Advantage · Sucursal 1 · {tipos.length} tipos</span>

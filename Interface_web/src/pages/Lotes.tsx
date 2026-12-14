@@ -28,6 +28,7 @@ import type { ComprobanteReal } from '../api/comprobantes';
 import type { TipoDocumentoReal } from '../api/tiposDocumento';
 import CrearTerceroModal from '../components/CrearTerceroModal';
 import ConfirmarCrearTerceroModal from '../components/ConfirmarCrearTerceroModal';
+import TituloPantalla from '../components/TituloPantalla';
 
 const fmtCOP = (value: number) => new Intl.NumberFormat('es-CO', {
   style: 'currency', currency: 'COP', maximumFractionDigits: 2,
@@ -161,8 +162,7 @@ export default function LotesPage({ cia }: { cia: string }) {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Movimientos / Lotes</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Lotes contables</h1>
+          <TituloPantalla ruta={<>Movimientos / Lotes</>}>Lotes contables</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Lotes contables de la compañía {cia}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -343,7 +343,7 @@ function DetalleLote({ cia, lote, resultado, cargando, error, onBack, onPage, on
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><button type="button" onClick={onBack} className="mb-2 text-xs text-petroleum-600 hover:underline">← Volver a lotes</button><h1 className="text-2xl font-semibold text-[#002D49]">Lote {lote.lote} — {lote.nombre}</h1><p className="mt-1 text-xs text-gray-500">Movimientos contables del lote {lote.lote}</p></div>
+      <div><button type="button" onClick={onBack} className="mb-2 text-xs text-petroleum-600 hover:underline">← Volver a lotes</button><TituloPantalla>Lote {lote.lote} — {lote.nombre}</TituloPantalla><p className="mt-1 text-xs text-gray-500">Movimientos contables del lote {lote.lote}</p></div>
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Compañía {cia}</span>
         <button type="button" disabled={guardando} onClick={() => setEditarCabecera(true)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs text-gray-600 disabled:opacity-40">Editar lote</button>

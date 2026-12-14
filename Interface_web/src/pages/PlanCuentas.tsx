@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'rea
 import { fmtCOP } from '../data/mock';
 import { actualizarCuenta, crearCuenta, listarCuentas, type CuentaWrite } from '../api/cuentas';
 import type { Cuenta } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 /*
  * Pantalla de mantenimiento del Plan de cuentas.
@@ -381,13 +382,12 @@ export default function PlanCuentas({ cia }: { cia: string }) {
   return (
     <div className="p-4 space-y-4 max-w-screen-2xl">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Plan de cuentas</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Plan de cuentas</h1>
+          <TituloPantalla ruta={<>Configuración / Plan de cuentas</>}>Plan de cuentas</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Catálogo maestro de cuentas contables — niveles 1, 2, 4, 6, 9 y 12</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className={`rounded-full border px-3 py-1 text-xs font-medium ${errorConexion ? 'border-red-200 bg-red-50 text-red-700' : cargando ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-green-200 bg-green-50 text-green-700'}`}>
             {errorConexion ? 'Sin conexión a Advantage' : cargando ? `Consultando CONMAE · CIA ${cia}…` : `Advantage · CIA ${cia} · ${cuentas.length} cuentas`}
           </span>

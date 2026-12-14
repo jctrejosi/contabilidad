@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { guardarDocumentoPlantilla, listarDocumentosPlantilla, type DocumentoPlantilla, type PosicionPlantilla } from '../api/plantillasOriginal';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none focus:border-petroleum-500';
 const PRIMARY = 'rounded bg-petroleum-500 px-4 py-2 text-sm font-medium text-white hover:bg-petroleum-600 disabled:opacity-50';
@@ -59,7 +60,7 @@ export default function Plantillas({ cia }: { cia: string }) {
   const configurados = (item: DocumentoPlantilla) => item.posiciones.filter(posicion => posicion.concepto || posicion.cuentaDebito || posicion.cuentaCredito).length;
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="mb-1 text-xs text-gray-400">Configuración / Plantillas contables</div><h1 className="text-2xl font-semibold text-[#002D49]">Plantillas contables</h1><p className="mt-1 text-xs text-gray-500">Seleccione un tipo de documento y defina hasta ocho posiciones de concepto y cuentas.</p></div><span className={`rounded-full border px-3 py-1 text-xs font-medium ${error ? 'border-red-200 bg-red-50 text-red-700' : 'border-petroleum-100 bg-petroleum-50 text-petroleum-700'}`}>{cargando ? 'Consultando…' : `${documentos.length} documentos`}</span></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><TituloPantalla ruta={<>Configuración / Plantillas contables</>}>Plantillas contables</TituloPantalla><p className="mt-1 text-xs text-gray-500">Seleccione un tipo de documento y defina hasta ocho posiciones de concepto y cuentas.</p></div><span className={`rounded-full border px-3 py-1 text-xs font-medium ${error ? 'border-red-200 bg-red-50 text-red-700' : 'border-petroleum-100 bg-petroleum-50 text-petroleum-700'}`}>{cargando ? 'Consultando…' : `${documentos.length} documentos`}</span></div>
     {aviso && <div role="status" className="rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{aviso}</div>}
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
     <div className="rounded-[18px] border border-gray-200 bg-white p-3"><input type="search" aria-label="Buscar tipo de documento" placeholder="Buscar documento por código o nombre..." value={busqueda} onChange={event => setBusqueda(event.target.value)} className="w-72 rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1" /><span className="ml-3 text-xs text-gray-500">{filtrados.length} de {documentos.length}</span></div>

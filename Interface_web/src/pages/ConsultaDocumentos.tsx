@@ -8,6 +8,7 @@ import {
   type MovimientoDocumento,
 } from '../api/documentos';
 import { listarTiposDocumento, type TipoDocumentoReal } from '../api/tiposDocumento';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const fmtCOP = (value: number) => new Intl.NumberFormat('es-CO', {
@@ -134,8 +135,7 @@ export default function ConsultaDocumentos({ cia, onOpenDocumento }: Props) {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Consultas / Documentos</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Consulta general de documentos</h1>
+          <TituloPantalla ruta={<>Consultas / Documentos</>}>Consulta general de documentos</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Cabeceras de CONDOCUM y detalle contable de MOV01 · compañía {cia}</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Advantage · CIA {cia}</span>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { listarTerceros } from '../api/terceros';
 import { consultarDetalleMedios, exportarDetalleMedios, paginaDetalleMedios, type DetalleMediosTercero, type ModoDetalleMedios } from '../api/mediosDetalleTercero';
 import type { Tercero } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const BUTTON = 'rounded border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-700 hover:bg-petroleum-50 disabled:opacity-40';
@@ -70,7 +71,7 @@ export default function MediosDetalleTercero({ cia }: { cia: string }) {
     }
   }
   return <div className="space-y-4 p-4" onKeyDown={e => { if (e.key === 'F5' && result && !busy) { e.preventDefault(); void exportar('pdf'); } }}>
-    <header><p className="text-xs text-gray-500">Medios magnéticos</p><h1 className="text-2xl font-semibold text-[#002D49]">6. Detalle por tercero</h1></header>
+    <header><TituloPantalla ruta={<>Medios magnéticos</>}>6. Detalle por tercero</TituloPantalla></header>
     {error && <p role="alert" className="rounded border border-red-200 bg-red-50 p-3 text-xs text-red-700">{error}</p>}
     <form className="space-y-3 rounded border bg-white p-4" onSubmit={e => { e.preventDefault(); void consultar(); }}>
       <div className="flex flex-wrap items-end gap-3">

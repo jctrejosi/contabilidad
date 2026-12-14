@@ -5,6 +5,7 @@ import { consultarDetalleAnualCentro, consultarMovimientoAnualCentro, type Detal
 import { consultarPeriodoOperacion } from '../api/periodoOperacion';
 import type { CentroJerarquico } from '../data/configCentros';
 import type { Cuenta } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -79,7 +80,7 @@ export default function AnualCentro({ cia }: { cia: string }) {
   }
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div><div className="mb-1 text-xs text-gray-400">Consultas / Anual por centro de costo</div><h1 className="text-2xl font-semibold text-[#002D49]">Movimiento anual por centro de costo</h1><p className="mt-1 text-xs text-gray-500">Consulte un centro de la compañía, limite el rango de cuentas y despliegue sus partidas por mes.</p></div>
+    <div><TituloPantalla ruta={<>Consultas / Anual por centro de costo</>}>Movimiento anual por centro de costo</TituloPantalla><p className="mt-1 text-xs text-gray-500">Consulte un centro de la compañía, limite el rango de cuentas y despliegue sus partidas por mes.</p></div>
     <div className="rounded-[18px] border border-gray-200 bg-white p-4"><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(260px,1fr)_110px_minmax(190px,1fr)_minmax(190px,1fr)_auto]">
       <Field label="Centro de costo"><input list="annual-center-list" value={centerSearch} maxLength={60} onChange={event => { setCenterSearch(event.target.value); setError(''); clearResult(); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); consult(); } }} placeholder="Código o nombre" className={INPUT} /><datalist id="annual-center-list">{centers.map(item => <option key={item.codigo} value={item.codigo} label={item.nombre}>{item.nombre}</option>)}</datalist>{selectedCenter && <div className="mt-1 truncate text-xs text-gray-500"><span className="font-mono">{selectedCenter.codigo}</span> · {selectedCenter.nombre}</div>}</Field>
       <Field label="Año"><input value={year} readOnly className={`${INPUT} bg-gray-50 font-mono`} /></Field>

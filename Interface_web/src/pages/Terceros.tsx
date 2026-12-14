@@ -3,6 +3,7 @@ import { fmtCOP } from '../data/mock';
 import { listarTerceros } from '../api/terceros';
 import TerceroMantenimiento from '../components/TerceroMantenimiento';
 import type { Tercero } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100 aria-[invalid=true]:border-red-400';
 const BUTTON_SECONDARY = 'rounded border border-gray-300 bg-white px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroleum-500';
@@ -296,13 +297,12 @@ export default function TercerosPage() {
   return (
     <div className="p-4 space-y-4 max-w-screen-2xl">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Terceros</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Terceros</h1>
+          <TituloPantalla ruta={<>Configuración / Terceros</>}>Terceros</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Directorio de personas naturales y jurídicas vinculadas a la contabilidad</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className={`rounded-full border px-3 py-1 text-xs font-medium ${errorConexion ? 'border-red-200 bg-red-50 text-red-700' : cargando ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-green-200 bg-green-50 text-green-700'}`}>
             {errorConexion ? 'Sin conexión' : cargando ? 'Consultando terceros…' : `${total.toLocaleString('es-CO')} terceros`}
           </span>

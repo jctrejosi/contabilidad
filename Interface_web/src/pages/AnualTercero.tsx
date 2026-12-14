@@ -4,6 +4,7 @@ import { consultarDetalleAnualTercero, consultarMovimientoAnualTercero, type Det
 import { consultarPeriodoOperacion } from '../api/periodoOperacion';
 import { listarTerceros } from '../api/terceros';
 import type { Cuenta, Tercero } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -89,7 +90,7 @@ export default function AnualTercero({ cia }: { cia: string }) {
   }
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div><div className="mb-1 text-xs text-gray-400">Consultas / Anual por tercero</div><h1 className="text-2xl font-semibold text-[#002D49]">Movimiento anual por tercero</h1><p className="mt-1 text-xs text-gray-500">Consulte un tercero, limite opcionalmente el rango de cuentas y despliegue sus partidas por mes.</p></div>
+    <div><TituloPantalla ruta={<>Consultas / Anual por tercero</>}>Movimiento anual por tercero</TituloPantalla><p className="mt-1 text-xs text-gray-500">Consulte un tercero, limite opcionalmente el rango de cuentas y despliegue sus partidas por mes.</p></div>
     <div className="rounded-[18px] border border-gray-200 bg-white p-4"><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(280px,1fr)_110px_minmax(190px,1fr)_minmax(190px,1fr)_auto]">
       <Field label="Tercero"><input list="annual-third-list" value={thirdSearch} maxLength={60} onChange={event => { setThirdSearch(event.target.value); setError(''); clearResult(); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); consult(); } }} placeholder="Identificación o nombre" className={INPUT} /><datalist id="annual-third-list">{thirds.map(item => <option key={item.nit} value={item.nit} label={item.nombre}>{item.nombre}</option>)}</datalist>{selectedThird && <div className="mt-1 truncate text-xs text-gray-500"><span className="font-mono">{selectedThird.nit}</span> · {selectedThird.nombre}</div>}</Field>
       <Field label="Año"><input value={year} readOnly className={`${INPUT} bg-gray-50 font-mono`} /></Field>

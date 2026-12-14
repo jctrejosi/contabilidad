@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { eliminarTarifaIva, guardarTarifaIva, listarTarifasIva, type TarifaIva } from '../api/tarifasIva';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-petroleum-500';
 const PRIMARY = 'rounded bg-petroleum-500 px-4 py-2 text-sm font-medium text-white hover:bg-petroleum-600 disabled:opacity-50';
@@ -91,7 +92,7 @@ export default function ConfigIVA({ cia }: { cia: string }) {
   }
 
   return <div className="max-w-screen-2xl space-y-4 p-4" onKeyDown={teclas}>
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="mb-1 text-xs text-gray-400">Configuración / Tarifas de IVA</div><h1 className="text-2xl font-semibold text-[#002D49]">Tarifas de IVA</h1><p className="mt-1 text-xs text-gray-500">Catálogo de códigos y porcentajes de IVA.</p></div><span className={`rounded-full border px-3 py-1 text-xs font-medium ${error ? 'border-red-200 bg-red-50 text-red-700' : cargando ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-petroleum-100 bg-petroleum-50 text-petroleum-700'}`}>{error ? 'Sin conexión' : cargando ? 'Consultando tarifas…' : `${items.length} tarifas · Catálogo compartido`}</span></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><TituloPantalla ruta={<>Configuración / Tarifas de IVA</>}>Tarifas de IVA</TituloPantalla><p className="mt-1 text-xs text-gray-500">Catálogo de códigos y porcentajes de IVA.</p></div><span className={`rounded-full border px-3 py-1 text-xs font-medium ${error ? 'border-red-200 bg-red-50 text-red-700' : cargando ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-petroleum-100 bg-petroleum-50 text-petroleum-700'}`}>{error ? 'Sin conexión' : cargando ? 'Consultando tarifas…' : `${items.length} tarifas · Catálogo compartido`}</span></div>
     <div className="rounded border border-blue-100 bg-blue-50 px-4 py-3 text-xs text-blue-800">Las tarifas de IVA se comparten entre todas las compañías.</div>
     {aviso && <div role="status" className="rounded border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800">{aviso}</div>}
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}

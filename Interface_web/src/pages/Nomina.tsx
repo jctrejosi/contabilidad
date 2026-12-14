@@ -2,6 +2,7 @@ import { useId, useRef, useState, useEffect, type ReactNode } from 'react';
 import { CENTROS, COMPROBANTES, TERCEROS, fmtCOP } from '../data/mock';
 import type { Lote, LoteLinea } from '../types';
 import type { NavPage } from '../components/Shell';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const SELECT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
@@ -142,8 +143,7 @@ export default function Nomina({ onNavigate, onCrearLote }: Props) {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Movimientos / Nómina</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Integración de nómina</h1>
+          <TituloPantalla ruta={<>Movimientos / Nómina</>}>Integración de nómina</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Nómina, aportes y provisiones con flujo separado por tipo y generación de lote para validación.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

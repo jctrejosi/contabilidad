@@ -10,6 +10,7 @@ import {
 import type { LineaLoteWrite } from '../api/lotes';
 import type { NavPage } from '../components/Shell';
 import { normalizarConceptoImportacion, normalizarFechaImportacion } from '../data/importaciones';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const BUTTON_PRIMARY = 'rounded bg-petroleum-500 px-4 py-2 text-xs font-medium text-white hover:bg-petroleum-600 disabled:cursor-not-allowed disabled:opacity-40';
@@ -161,7 +162,7 @@ export default function Importaciones({ cia, onNavigate }: Props) {
   }
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div><div className="mb-1 text-xs text-gray-400">Movimientos / Importaciones</div><h1 className="text-2xl font-semibold text-[#002D49]">Importación de movimientos</h1><p className="mt-1 text-xs text-gray-500">Prepare un lote contable desde un archivo, revíselo y actualícelo posteriormente desde la opción Lotes.</p></div>
+    <div><TituloPantalla ruta={<>Movimientos / Importaciones</>}>Importación de movimientos</TituloPantalla><p className="mt-1 text-xs text-gray-500">Prepare un lote contable desde un archivo, revíselo y actualícelo posteriormente desde la opción Lotes.</p></div>
 
     <div className="flex items-center gap-2 overflow-x-auto">{PASOS.map((label, index) => <div key={label} className="flex shrink-0 items-center gap-2"><button type="button" disabled={index > paso || cargando || !!creado} onClick={() => setPaso(index)} className={`rounded px-3 py-1.5 text-xs font-medium ${index === paso ? 'bg-petroleum-500 text-white' : index < paso ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-400'}`}>{index < paso ? '✓' : index + 1} · {label}</button>{index < PASOS.length - 1 && <span className="text-gray-300">›</span>}</div>)}</div>
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}

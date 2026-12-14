@@ -13,6 +13,7 @@ import CrearTerceroModal from '../components/CrearTerceroModal';
 import ConfirmarCrearTerceroModal from '../components/ConfirmarCrearTerceroModal';
 import type { NavPage } from '../components/Shell';
 import type { Tercero } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'w-full min-w-0 rounded border border-gray-300 bg-white px-2.5 py-2 text-xs text-gray-800 outline-none focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const BUTTON = 'rounded border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50';
@@ -296,7 +297,7 @@ export default function Reembolsos({ cia, onNavigate }: { cia: string; onNavigat
 
   return <div className="mx-auto max-w-screen-xl space-y-4 p-4">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><div className="text-xs text-gray-400">Movimientos / Reembolsos · Compañía {cia}</div><h1 className="text-2xl font-semibold text-[#002D49]">Reembolsos</h1><p className="mt-1 text-xs text-gray-500">Registre gastos y genere un lote para su revisión contable.</p></div>
+      <div><TituloPantalla ruta={<>Movimientos / Reembolsos · Compañía {cia}</>}>Reembolsos</TituloPantalla><p className="mt-1 text-xs text-gray-500">Registre gastos y genere un lote para su revisión contable.</p></div>
       <button type="button" onClick={() => newRefund()} disabled={loading || busy} className={BUTTON}>Nuevo reembolso</button>
     </div>
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">{error}</div>}

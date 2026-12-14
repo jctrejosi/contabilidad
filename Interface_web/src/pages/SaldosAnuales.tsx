@@ -7,6 +7,7 @@ import {
   type SaldoAnual,
   type SaldosAnualesResponse,
 } from '../api/saldosAnuales';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100';
 const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre', '13-Enero', '14-Febrero', '15-Marzo', '16-Abril', '17-Mayo', '18-Junio'];
@@ -73,8 +74,7 @@ export default function SaldosAnuales({ cia }: { cia: string }) {
   return (
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div>
-        <div className="mb-1 text-xs text-gray-400">Consultas / Saldos anuales</div>
-        <h1 className="text-2xl font-semibold text-[#002D49]">Saldos y comportamiento anual</h1>
+        <TituloPantalla ruta={<>Consultas / Saldos anuales</>}>Saldos y comportamiento anual</TituloPantalla>
         <p className="mt-1 text-xs text-gray-500">Consulte el saldo anterior, movimiento y saldo de un período; abra una cuenta para ver su comportamiento del año.</p>
       </div>
 

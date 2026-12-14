@@ -5,6 +5,7 @@ import { consultarMovimientoMensual, type MovimientoMensualResponse } from '../a
 import { consultarPeriodoOperacion, type PeriodoOperacion } from '../api/periodoOperacion';
 import type { NavPage } from '../components/Shell';
 import type { CompaniaSesion } from '../types';
+import TituloPantalla from '../components/TituloPantalla';
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -179,8 +180,7 @@ export default function Dashboard({ cia, compania, onNavigate }: DashboardProps)
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-petroleum-100 bg-petroleum-50 px-4 py-3">
         <div>
-          <div className="text-xs text-petroleum-700">Panel de inicio · Compañía {compania.codigo}</div>
-          <h1 className="text-2xl font-semibold text-petroleum-900">{compania.nombre}</h1>
+          <TituloPantalla ruta={<>Panel de inicio · Compañía {compania.codigo}</>}>{compania.nombre}</TituloPantalla>
           <div className="mt-0.5 text-xs text-petroleum-700">Resumen operativo de {periodoTexto}</div>
         </div>
         <div className="flex flex-wrap items-center gap-2">

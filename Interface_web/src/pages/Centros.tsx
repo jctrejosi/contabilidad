@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { listarCentros } from '../api/centros';
 import { centrosHijos, type CentroJerarquico } from '../data/configCentros';
+import TituloPantalla from '../components/TituloPantalla';
 
 /** Ordena una lista jerárquica fija: cada padre aparece antes de sus hijos. */
 function ordenarJerarquico(centros: CentroJerarquico[]): CentroJerarquico[] {
@@ -98,8 +99,7 @@ export default function Centros({ cia }: CentrosProps) {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Centros de costo</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Centros de costo</h1>
+          <TituloPantalla ruta={<>Configuración / Centros de costo</>}>Centros de costo</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Catálogo CONCECOS de la compañía {cia}. La jerarquía se muestra completa y no se puede contraer.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">

@@ -1,6 +1,6 @@
 # CONTABDSI27 · Contexto para retomar el proyecto
 
-Actualizado el 12 de noviembre de 2026. Estado de referencia: commit `a99cddc` en `master`, más el rediseño visual sin commit de la rama `rediseno-visual`. El estado actual se comprueba en Git al iniciar cada sesión.
+Actualizado el 14 de diciembre de 2026. Estado de referencia: `master` con la barra lateral Fortuner (14 de diciembre de 2026). El estado actual se comprueba en Git al iniciar cada sesión.
 
 ## Cómo retomar el trabajo
 
@@ -13,7 +13,7 @@ Actualizado el 12 de noviembre de 2026. Estado de referencia: commit `a99cddc` e
 
 | Componente | Ubicación y función |
 | --- | --- |
-| Interfaz | `Interface_web/`. React, TypeScript, Vite y Tailwind. `src/App.tsx` dirige la navegación, `src/components/Shell.tsx` dibuja la cabecera y los menús, `src/pages/` contiene las pantallas y `src/api/` consume el backend. Su identidad visual sigue la guía de Fortuner (ver "Estado de continuidad"). |
+| Interfaz | `Interface_web/`. React, TypeScript, Vite y Tailwind. `src/App.tsx` dirige la navegación, `src/components/Shell.tsx` dibuja la barra lateral y la cabecera de contenido, `src/pages/` contiene las pantallas y `src/api/` consume el backend. Su identidad visual sigue la guía de Fortuner (ver "Estado de continuidad"). |
 | API | `backend/app.py` con FastAPI. `backend/store.py` despacha operaciones según el motor. Los repositorios por módulo contienen las consultas y escrituras. |
 | Motor operativo | Advantage Data Server (ADS), mediante ADO en Windows. `backend/ads_repository.py` centraliza conexiones. Las operaciones de lotes y reproceso usan ADO sobre ODBC. |
 | PostgreSQL | `db/` y sus repositorios contienen el esquema alternativo y trabajo de migración. Verifica qué motor usa la operación antes de cambiarla. El objetivo operativo acordado es ADS. |
@@ -45,13 +45,11 @@ Conserva los importes y signos del modelo ADS. El crédito se almacena con signo
 - **Pendiente de la apertura.** El commit de referencia incluyó 92 pruebas automatizadas de los flujos relacionados y una compilación de la interfaz. Quedó pendiente la prueba de aceptación contra Advantage con la nueva versión. La generación de un lote de apertura desde otra compañía y la corrección de aperturas históricas requieren trabajo independiente. [Bitácora](docs/sesiones/2026-11-06-saldos-iniciales-msaldo.md).
 - **Terceros.** La pantalla de Contabilidad usa el mantenimiento completo para crear y modificar en `FADCLI`. Para el traslado a Fortuner27 se dejó `CONTEXTO_MIGRACION_TERCEROS_CONTABDSI27.md` en la carpeta de ese proyecto. Ese documento describe el código extraído y distingue las operaciones reales de las opciones de demostración.
 
-- **Rediseño visual con la identidad de Fortuner.** Trabajo sin commit en la rama `rediseno-visual`, sobre el commit `a99cddc`. Solo cambia la apariencia de `Interface_web/`; rutas, API, autenticación, puertos y variables de entorno no se tocaron. [Bitácora](docs/sesiones/2026-11-12-rediseno-visual-fortuner.md).
-  - **Guía.** `GUIA_REDISENO_MODULOS.md`, en la carpeta CONTABDSI27 fuera del repositorio (hay una copia idéntica en Fortuner27). Rige la revisión 2: logo y navegación solo en la cabecera, sin barra lateral. No modifiques `..\Fortuner27` desde este módulo.
-  - **Cabecera.** `src/components/Shell.tsx` dibuja dos filas. La fila 1 tiene el logo, el nombre del módulo, los chips de compañía y período, las notificaciones, el asistente y el usuario. La fila 2 tiene Inicio, los grupos con desplegable, Reprocesos y auditoría, y "Más" con Administración, Cierres y Consolidación. `NavPage` y `NAV_GROUPS` conservan identificadores, orden y `onNavigate`. Si agregas una pantalla, añádela ahí.
-  - **Estilos globales.** `src/index.css` define las variables `--fx-*`, los colores `fortuner-*` y Poppins. Reasigna los grises, rojos, verdes y azules de Tailwind y la escala heredada `petroleum-*` a la paleta de la guía, de modo que las clases existentes ya heredan los colores. La clase `.btn-fx` es el botón principal.
-  - **Componentes.** Los botones principales usan `.btn-fx` y los destructivos llevan texto y borde `#B42318`. Las tarjetas tienen radio de 18 px y los modales de 20 px. No uses violeta fuera de Analítica.
-  - **Verificación.** `npm run build`, `tsc --noEmit` y `test:parametros` pasan. Lo revisé en el navegador a 1440 y 375 px con respuestas simuladas de la API.
-  - **Pendiente.** Abrir el módulo desde el catálogo de Fortuner con datos reales de Advantage. Recorrer Captura directa, Lotes, Movimiento mensual, Informes y los modales de eliminar. Confirmar qué grupos van en "Más". Hacer el commit y actualizar la tabla de la sección 15 de la guía.
+- **Diseño Fortuner, revisión 3 (barra lateral).** Solo apariencia. La paleta, Poppins y los componentes y la barra lateral están en `master`. [Bitácora](docs/sesiones/2026-12-14-barra-lateral-fortuner.md) y [bitácora del rediseño inicial](docs/sesiones/2026-11-12-rediseno-visual-fortuner.md).
+  - **Guía.** `..\..\Fortuner27\GUIA_REDISENO_MODULOS.md`. La copia de la carpeta CONTABDSI27 es la revisión 2 y está desactualizada.
+  - **Navegación.** `Shell.tsx` alimenta `FortunerSidebar.tsx` desde `NAV_GROUPS`. Los títulos de pantalla usan `TituloPantalla`, que los dibuja en la cabecera de contenido.
+  - **Estilos.** `src/index.css` define la paleta; `.btn-fx` es el botón principal.
+  - **Pendiente.** Probar con datos reales de Advantage desde el catálogo de Fortuner.
 
 ## Verificación y entrega
 

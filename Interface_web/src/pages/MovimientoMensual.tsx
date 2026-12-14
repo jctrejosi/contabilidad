@@ -5,6 +5,7 @@ import {
   type MovimientoMensualResponse,
 } from '../api/movimientoMensual';
 import type { ClaveDocumento } from '../api/documentos';
+import TituloPantalla from '../components/TituloPantalla';
 
 interface Props {
   /** Código de la compañía seleccionada al ingresar a la aplicación. */
@@ -85,7 +86,7 @@ export default function MovimientoMensual({ cia, onOpenDocumento }: Props) {
     <div className="max-w-screen-2xl space-y-4 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Movimiento mensual</h1>
+          <TituloPantalla>Movimiento mensual</TituloPantalla>
           <p className="text-xs text-gray-500">Consulta bajo demanda de MOV01 para la compañía {cia}</p>
         </div>
         <div className="flex items-center gap-2">

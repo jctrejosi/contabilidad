@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
+import TituloPantalla from '../components/TituloPantalla';
 
 const INPUT = 'mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-petroleum-500';
 const PRIMARY = 'rounded bg-petroleum-500 px-4 py-2 text-sm font-medium text-white hover:bg-petroleum-600 disabled:opacity-50';
@@ -68,7 +69,7 @@ export default function Companias({ cia }: { cia: string }) {
   const filtrados = items.filter(item => `${item.codigo} ${item.nombre} ${item.nit}`.toLocaleLowerCase('es-CO').includes(busqueda.toLocaleLowerCase('es-CO')));
 
   return <div className="max-w-screen-2xl space-y-4 p-4">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="mb-1 text-xs text-gray-400">Configuración / Compañías</div><h1 className="text-2xl font-semibold text-[#002D49]">Compañías</h1><p className="mt-1 text-xs text-gray-500">Catálogo de contabilidades de esta instalación.</p></div><span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">{cargando ? 'Consultando…' : `${items.length} compañías`}</span></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><TituloPantalla ruta={<>Configuración / Compañías</>}>Compañías</TituloPantalla><p className="mt-1 text-xs text-gray-500">Catálogo de contabilidades de esta instalación.</p></div><span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">{cargando ? 'Consultando…' : `${items.length} compañías`}</span></div>
     {aviso && <div role="status" className="rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{aviso}</div>}
     {error && <div role="alert" className="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
     <div className="flex flex-wrap items-center gap-3 rounded-[18px] border border-gray-200 bg-white p-3"><input type="search" aria-label="Buscar compañía" placeholder="Buscar por código, nombre o NIT..." value={busqueda} onChange={event => setBusqueda(event.target.value)} className="w-72 rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1" /><span className="text-xs text-gray-500">Año operativo: {anio ?? '—'}</span><button type="button" disabled={cargando || !!error || anio === null} onClick={() => { setForm(VACIO); setError(''); setAbierto(true); }} className={`${PRIMARY} ml-auto`}>+ Crear compañía</button></div>

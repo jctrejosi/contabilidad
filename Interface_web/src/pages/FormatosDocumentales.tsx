@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { EMPRESA, PERIODO, fmtCOP } from '../data/mock';
 import { CAMPOS_FORMATO, ELEMENTOS_DISPONIBLES, FORMATOS_INICIALES, crearElemento, esFormatosGuardados, type Alineacion, type CampoFormato, type ElementoFormato, type FormatoDocumental, type TipoElementoFormato } from '../data/configFormatos';
+import TituloPantalla from '../components/TituloPantalla';
 
 const STORAGE_KEY = `contabdsi:formatos:v1:${EMPRESA.codigo}`;
 const INPUT = 'min-w-0 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-800 outline-none transition focus:border-petroleum-500 focus:ring-2 focus:ring-petroleum-100 aria-[invalid=true]:border-red-400';
@@ -191,8 +192,7 @@ export default function FormatosDocumentales() {
     <div className="p-4 space-y-4 max-w-screen-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-gray-400">Configuración / Formatos documentales</div>
-          <h1 className="text-2xl font-semibold text-[#002D49]">Formatos documentales</h1>
+          <TituloPantalla ruta={<>Configuración / Formatos documentales</>}>Formatos documentales</TituloPantalla>
           <p className="mt-1 text-xs text-gray-500">Editor visual de formatos de impresión: leyendas, campos dinámicos, imagen, rectángulos y líneas.</p>
         </div>
         <span className="rounded-full border border-petroleum-100 bg-petroleum-50 px-3 py-1 text-xs font-medium text-petroleum-700">Datos de demostración</span>

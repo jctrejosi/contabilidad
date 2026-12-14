@@ -266,3 +266,13 @@ tr.row-warning td {
 :focus-visible { outline-color: var(--fx-blue); }
 
 body { background: var(--fx-bg); color: var(--fx-text); }
+
+/* En celular, las columnas de las rejillas pueden encogerse al ancho disponible. */
+@media (max-width: 767px) {
+  main .grid > * { min-width: 0; }
+}
+
+/* Márgenes del contenido de la guía: 36 px en escritorio, 16 px en celular. */
+@media (min-width: 768px) {
+  .fx-contenido > .p-4 { padding-inline: 36px; }
+}

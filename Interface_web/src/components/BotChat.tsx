@@ -172,12 +172,12 @@ export default function BotChat({ compania, periodo, usuario }: BotChatProps) {
         title="Asistente contable"
         aria-label="Abrir asistente contable"
         aria-expanded={open}
-        className="relative p-1 rounded-full transition-colors hover:bg-gray-100"
+        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6E9EC] bg-white transition-colors hover:bg-[#F7F7F7]"
       >
         <img
           src={LOGO_BOT}
           alt="Daisy, asistente contable"
-          className="w-9 h-9 rounded-full object-cover"
+          className="w-8 h-8 rounded-full object-cover"
         />
         <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white" />
       </button>
